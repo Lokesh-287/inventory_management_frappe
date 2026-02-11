@@ -55,6 +55,12 @@ app_license = "mit"
 
 # Home Pages
 # ----------
+fixtures = [
+    {
+        "dt": "DocType",
+        "filters": [["module", "=", "inventory_management"]]
+    }
+]
 
 # application home page (will override Website Settings)
 # home_page = "login"
