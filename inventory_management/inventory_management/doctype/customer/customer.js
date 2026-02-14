@@ -1,7 +1,7 @@
 // Copyright (c) 2026, Lokesh and contributors
 // For license information, please see license.txt
 
-// frappe.ui.form.on("Stock Log", {
+// frappe.ui.form.on("Customer", {
 // 	refresh(frm) {
 
 // 	},

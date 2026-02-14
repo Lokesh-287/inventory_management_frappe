@@ -5,5 +5,5 @@
 from frappe.model.document import Document
 
 
-class StockLog(Document):
+class Investment(Document):
 	pass

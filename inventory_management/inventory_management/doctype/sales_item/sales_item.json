@@ -7,6 +7,7 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "customer",
   "item",
   "rate",
   "qty",
@@ -27,6 +28,7 @@
    "label": "Qty"
   },
   {
+   "fetch_from": "item.selling_price",
    "fieldname": "rate",
    "fieldtype": "Currency",
    "label": "Rate"
@@ -37,23 +39,31 @@
    "label": "Amount"
   },
   {
+   "fetch_from": "item.warehouse",
    "fieldname": "warehouse",
    "fieldtype": "Link",
    "label": "Warehouse",
    "options": "Warehouse"
   },
   {
+   "fetch_from": "item.supplier",
    "fieldname": "supplier",
    "fieldtype": "Link",
    "label": "Supplier",
    "options": "Supplier"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-02-11 11:39:37.597721",
+ "modified": "2026-02-13 18:02:07.665864",
  "modified_by": "Administrator",
  "module": "inventory-management",
  "name": "Sales Item",

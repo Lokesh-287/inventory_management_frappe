@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "COMPANY-.#####",
+ "autoname": "field:company_name",
  "creation": "2026-02-10 14:57:28.657221",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -12,17 +12,18 @@
   {
    "fieldname": "company_name",
    "fieldtype": "Data",
-   "label": "Company Name"
+   "label": "Company Name",
+   "unique": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-10 15:40:56.483031",
+ "modified": "2026-02-12 11:49:45.552834",
  "modified_by": "Administrator",
  "module": "inventory-management",
  "name": "Company",
- "naming_rule": "Expression (old style)",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {

@@ -10,8 +10,8 @@
   "item_code",
   "purchase_price",
   "selling_price",
-  "warehouse",
-  "supplier"
+  "supplier",
+  "default_warehouse"
  ],
  "fields": [
   {
@@ -23,14 +23,6 @@
    "fieldname": "item_code",
    "fieldtype": "Data",
    "label": "Item Code"
-  },
-  {
-   "fieldname": "warehouse",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "Warehouse",
-   "options": "Warehouse"
   },
   {
    "fieldname": "supplier",
@@ -49,12 +41,18 @@
    "fieldname": "purchase_price",
    "fieldtype": "Currency",
    "label": "Purchase Price"
+  },
+  {
+   "fieldname": "default_warehouse",
+   "fieldtype": "Table",
+   "label": "Default Warehouse",
+   "options": "Default Warehouse"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-10 16:48:05.642598",
+ "modified": "2026-02-11 15:55:27.542237",
  "modified_by": "Administrator",
  "module": "inventory-management",
  "name": "Item",

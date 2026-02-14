@@ -5,5 +5,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestStockLog(FrappeTestCase):
+class TestStockLedger(FrappeTestCase):
 	pass

@@ -1,53 +1,54 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format:SL-{item}-{company_name}-{warehouse}-{#####}",
- "creation": "2026-02-10 16:12:53.711138",
+ "creation": "2026-02-13 15:56:14.919854",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "item",
-  "company_name",
   "warehouse",
-  "qty"
+  "company",
+  "qty",
+  "purchase_id"
  ],
  "fields": [
   {
-   "fieldname": "warehouse",
-   "fieldtype": "Link",
-   "in_standard_filter": 1,
-   "label": "Warehouse ",
-   "options": "Warehouse"
-  },
-  {
    "fieldname": "item",
    "fieldtype": "Link",
-   "in_standard_filter": 1,
    "label": "Item",
    "options": "Item"
   },
   {
-   "default": "0",
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
    "fieldname": "qty",
    "fieldtype": "Int",
    "label": "Qty"
   },
   {
-   "fieldname": "company_name",
+   "fieldname": "purchase_id",
    "fieldtype": "Link",
-   "in_standard_filter": 1,
-   "label": "Company Name",
-   "options": "Company"
+   "label": "Purchase Id",
+   "options": "Purchase"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-11 11:14:35.224287",
+ "modified": "2026-02-14 12:34:46.391528",
  "modified_by": "Administrator",
  "module": "inventory-management",
- "name": "Stock Log",
- "naming_rule": "Expression",
+ "name": "Stock Ledger",
  "owner": "Administrator",
  "permissions": [
   {
