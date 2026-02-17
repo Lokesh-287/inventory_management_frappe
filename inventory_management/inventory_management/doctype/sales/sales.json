@@ -7,11 +7,12 @@
  "engine": "InnoDB",
  "field_order": [
   "section_break_9adr",
-  "amended_from",
+  "customer",
   "company_name",
   "warehouse",
-  "supplier",
-  "items"
+  "items",
+  "amended_from",
+  "total"
  ],
  "fields": [
   {
@@ -31,8 +32,10 @@
   {
    "fieldname": "company_name",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Company Name",
-   "options": "Company"
+   "options": "Company",
+   "reqd": 1
   },
   {
    "fieldname": "items",
@@ -41,23 +44,31 @@
    "options": "Sales Item"
   },
   {
+   "depends_on": "eval:doc.company_name",
    "fieldname": "warehouse",
    "fieldtype": "Link",
    "label": "Warehouse",
    "options": "Warehouse"
   },
   {
-   "fieldname": "supplier",
+   "fieldname": "customer",
    "fieldtype": "Link",
-   "label": "Supplier",
-   "options": "Supplier"
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-02-11 11:40:37.496499",
+ "modified": "2026-02-16 18:06:12.871234",
  "modified_by": "Administrator",
  "module": "inventory-management",
  "name": "Sales",

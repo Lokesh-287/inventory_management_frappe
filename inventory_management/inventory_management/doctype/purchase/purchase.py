@@ -71,8 +71,9 @@ class Purchase(Document):
 			"item":row.item,
 			"warehouse":row.warehouse,
 			"qty":row.qty,
-			"company_name":self.company,
-			"purchase_id":self.name
+			"company":self.company,
+			"voucher_id":self.name,
+			"voucher_type":"Purchase"
 		})
 		stock_log.insert()
 
@@ -82,15 +83,16 @@ class Purchase(Document):
 		self.cancel_payment()
 		
 	def cancel_payment(self):
-		payment=frappe.db.exists("Payment",{
-			"voucher_id":self.name}
-			)
-		if not payment:
-			frappe.throw("NO PAYMENT ")
-		doc=frappe.get_doc("Payment",{
-			"voucher_id":self.name
-		})
-		doc.cancel()
+		payment_name = frappe.db.exists(
+			"Payment",
+			{
+				"voucher": "Purchase",
+				"voucher_id": self.name,
+				"docstatus": 1,
+			},
+		)
+		if payment_name:
+			frappe.get_doc("Payment", payment_name).cancel()
 		
 	def reverse_stock(self, row):
 		existing_stock = frappe.db.exists(
@@ -110,22 +112,15 @@ class Purchase(Document):
 			"item":row.item,
 			"warehouse":row.warehouse,
 			"qty":-row.qty,
-			"company_name":self.company,
-			"purchase_id":self.name
+			"company":self.company,
+			"voucher_id":self.name,
+			"voucher_type":"Purchase"
 		})
 		stock_log.insert()
 
 
 		
 
-
-@frappe.whitelist()
-def get_default_warehouse(item,company):
-	warehouse=frappe.db.get_value("Default Warehouse",{
-		"parent":item,
-		"company":company
-	},"warehouse")
-	return warehouse
 
 # @frappe.whitelist()
 # def check_stock_avaliable(purchase):

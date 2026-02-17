@@ -62,13 +62,12 @@ frappe.ui.form.on("Purchase Item",{
         let row = locals[cdt][cdn]
         if(row.item && frm.doc.company){
         frappe.call({
-            method:"inventory_management.inventory_management.doctype.purchase.purchase.get_default_warehouse",
+            method:"inventory_management.Utility.get_default_warehouse.get_default_warehouse",
             args:{
                 item:row.item,
                 company:frm.doc.company
             },
         callback:function(r){
-            console.log(r.message,r)
             if(r.message){
                 frappe.model.set_value(cdt,cdn,"warehouse",r.message)
             }
@@ -78,6 +77,8 @@ frappe.ui.form.on("Purchase Item",{
         }
         })
         frappe.model.set_value(cdt,cdn,"qty",1)
+    }else{
+        frappe.throw("Select Company Before ")
     }
     },
     qty:function(frm,cdt,cdn){

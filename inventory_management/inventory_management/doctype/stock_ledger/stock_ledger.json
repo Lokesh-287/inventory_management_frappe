@@ -9,7 +9,8 @@
   "warehouse",
   "company",
   "qty",
-  "purchase_id"
+  "voucher_id",
+  "voucher_type"
  ],
  "fields": [
   {
@@ -36,16 +37,22 @@
    "label": "Qty"
   },
   {
-   "fieldname": "purchase_id",
-   "fieldtype": "Link",
-   "label": "Purchase Id",
-   "options": "Purchase"
+   "fieldname": "voucher_id",
+   "fieldtype": "Dynamic Link",
+   "label": "Voucher ID",
+   "options": "voucher_type"
+  },
+  {
+   "fieldname": "voucher_type",
+   "fieldtype": "Select",
+   "label": "Voucher Type",
+   "options": "\nSales\nPurchase\nInvestment"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-14 12:34:46.391528",
+ "modified": "2026-02-16 23:05:07.618924",
  "modified_by": "Administrator",
  "module": "inventory-management",
  "name": "Stock Ledger",
